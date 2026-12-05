@@ -9,7 +9,7 @@ import qs as Root
 import qs.Services as Services
 import qs.Components.Shared as Shared
 
-Shared.PanelWindow2 {
+Shared.PanelWindow {
     id: launcher
 
     anchors {

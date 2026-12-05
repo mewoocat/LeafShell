@@ -6,27 +6,126 @@ import QtQuick
 import qs as Root
 import qs.Components.Shared as Shared
 
-// TODO: I think that the required keyword doesn't trigger an error on missing 
-// prop with the PanelWindow type (need to test)
 PanelWindow { // qmllint disable uncreatable-type
-    id: window
+    id: root
 
-    required property string name // Needs to be camelCase
-    required property var content // Thing to place in window
-
-    signal closeRequested() // To let the consumer know when the window wants to close
-
-    property int padding: Root.State.windowPadding
+    property int padding: 8
+    property int margin: 8
     property int radius: Root.State.rounding
+    property Item content: null
+    property int animationTime: 500
+    property var easingType: Easing.OutQuad
 
-    WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
+    implicitWidth: background.width + (root.margin * 2)
+    implicitHeight: background.height + (root.margin * 2)
+    exclusiveZone: 0 // Prevents windows with one anchor fron taking up tiling space
+    anchors {
+        left: true
+    }
+    visible: false
+    color: "transparent"
+    WlrLayershell.namespace: 'quickshell-panel' // Set layer name
 
+    Component.onCompleted: {
+        Root.State.windows.launcher = launcher
+    }
+
+    BackgroundEffect.blurRegion: Region {
+        id: blurRegion
+        // Note: Seems that when moving a parent of this item, the region doesn't auto update.  However,
+        // if this item itself is animated, then the region stays in sync.
+        item: background
+        radius: root.radius
+    }
+
+    // Open animation
+    SequentialAnimation {
+        id: openAnimation
+        PropertyAction {
+            target: root
+            property: "visible"
+            value: true
+        }
+        PropertyAnimation {
+            target: background
+            property: "x"
+            duration: root.animationTime
+            easing.type: root.easingType
+            to: root.margin
+        }
+    }
+
+    // Close animation
+    SequentialAnimation {
+        id: closeAnimation
+        PropertyAnimation {
+            target: background
+            property: "x"
+            duration: root.animationTime
+            easing.type: root.easingType
+            to: -(background.width + root.margin)
+        }
+        PropertyAction {
+            target: root
+            property: "visible"
+            value: false
+        }
+    }
+
+    function openWindow() {
+        openAnimation.start();
+    }
+
+    function closeWindow() {
+        closeAnimation.start();
+    }
+
+    function toggleWindow() {
+        visible ? closeWindow() : openWindow();
+    }
+
+    Rectangle {
+        id: background
+
+        x: -(width + root.margin) //root.margin
+        y: root.margin
+        width: focusScope.width + root.padding * 2
+        height: focusScope.height + root.padding * 2
+        color: Root.State.colors.surface
+        radius: root.radius
+
+        //////////////////////////////////////////////////////////////// 
+        // FocusScope is used to ensure the last item with focus set to true
+        // receives the actual focus.  This is useful for a text field in
+        // a window, as we would want that to have focus but then any non handled
+        // key events would automatically propogate up back to the window and
+        // handled here.
+        // See: https://doc.qt.io/qt-6/qtquick-input-focus.html
+        FocusScope {
+            id: focusScope
+
+            x: root.padding
+            y: root.padding
+            width: root.content.width
+            height: root.content.height
+            focus: true
+            Keys.onPressed: (event) => {
+                if (event.key == Qt.Key_Escape) {
+                    root.closeWindow()
+                }
+            }
+            children: [ root.content ]
+        }
+    }
+
+    ////////////////////////////////////////////////////////////////
     // Create a close on click away area for each screen
+    ////////////////////////////////////////////////////////////////
     property var clickAway: Variants {
         model: Quickshell.screens 
         // qmllint disable uncreatable-type
         PanelWindow {
-            visible: window.visible
+            visible: root.visible
             required property ShellScreen modelData
             screen: modelData
             focusable: false
@@ -42,10 +141,7 @@ PanelWindow { // qmllint disable uncreatable-type
                 hoverEnabled: true
                 anchors.fill: parent
                 acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
-                onClicked: () => {
-                    console.log(`what`)
-                    window.closeRequested()
-                }
+                onClicked: () => root.closeWindow()
             }
             // Allow clicks to pass through
             // Doesn't seem to be a way to do this *and* detect mouse clicks
@@ -58,78 +154,18 @@ PanelWindow { // qmllint disable uncreatable-type
         }
     }
 
-    signal closeWindow()
-    signal toggleWindow()
- 
     /*
-    Component.onCompleted: {
-        //console.log(`setting state for window: ${name}`)
-        Root.State[name] = window // Set the window ref in state
+    FrameAnimation {
+        running: root.visible
+        onTriggered: {
+            //root.BackgroundEffect.blurRegion.item = null
+            //root.BackgroundEffect.blurRegion.item = background
+            const point = root.mapFromItem(background, 0, 0)
+            blurRegion.x = point.x
+            blurRegion.y = point.y
+        }
     }
     */
 
-    //exclusionMode: ExclusionMode.Ignore
-    exclusiveZone: 0 // Prevents windows with one anchor fron taking up tiling space
-    //focusable: true // Enable keyboard focus !! Warning seems to cause Popup.Window popup types to close immediately after opening
-    color: "transparent"
-    margins {
-        top: Root.State.panelMargin
-        right: Root.State.panelMargin
-        left: Root.State.panelMargin
-        bottom: Root.State.panelMargin
-    }
-    WlrLayershell.namespace: 'quickshell-panel-' + name // Set layer name
-    //WlrLayershell.namespace: 'quickshell' // Set layer name
-
-    // Specify the region of the layer to have blur applied to it rather than the whole layer
-    /*
-    BackgroundEffect.blurRegion: Region {
-        item: background
-        radius: background.radius
-    }
-    */
-
-    // Visibility
-    visible: true
-
-    implicitWidth: background.width
-    implicitHeight: background.height // NOTE: Need to set PanelWindow size to largest possible or else resizing with jitter
-
-    //////////////////////////////////////////////////////////////// 
-    // FocusScope is used to ensure the last item with focus set to true
-    // receives the actual focus.  This is useful for a text field in
-    // a window, as we would want that to have focus but then any non handled
-    // key events would automatically propogate up back to the window and
-    // handled here.
-    // See: https://doc.qt.io/qt-6/qtquick-input-focus.html
-    FocusScope {
-        id: focusScope
-        width: background.width
-        height: background.height
-        focus: true
-        Keys.onPressed: (event) => {
-            console.log(`PanelWindow key event`)
-            if (event.key == Qt.Key_Escape) {
-                window.closeRequested()
-            }
-        }
-        Rectangle {
-            id: background
-            color: Root.State.colors.surface
-            radius: window.radius
-            implicitWidth: window.content.width + window.padding * 2
-            implicitHeight: window.content.height + window.padding * 2
-            Rectangle {
-                x: window.padding
-                y: window.padding
-                color: "transparent"
-                implicitWidth: window.content.width
-                implicitHeight: window.content.height
-                children: [
-                    window.content
-                ]
-            }
-        }
-    }
 }
 

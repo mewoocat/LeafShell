@@ -9,13 +9,7 @@ import qs.Components.Shared.AbsoluteDragGrid as AbsGrid
 
 Shared.PanelWindow {
     id: root
-    name: "controlPanel"
     visible: Root.State.controlPanelActive
-
-    onCloseRequested: () => {
-        Root.State.controlPanelActive = false
-    }
-
     anchors {
         top: true
         right: true

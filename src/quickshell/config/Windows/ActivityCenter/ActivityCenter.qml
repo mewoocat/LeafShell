@@ -10,16 +10,10 @@ import qs.Components.Shared.AbsoluteDragGrid as AbsGrid
 import qs.Components.Controls as Ctrls
 
 Shared.PanelWindow {
-    name: "activityCenter"
     visible: Root.State.activityCenterActive
-    padding: 8
 
     anchors {
         top: true
-    }
-
-    onCloseRequested: () => {
-        Root.State.activityCenterActive = false
     }
 
     content: ColumnLayout {
