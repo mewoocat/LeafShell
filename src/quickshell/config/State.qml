@@ -67,17 +67,13 @@ Singleton {
     property int barHeight: 40
     property int dockHeight: 64
     property string launcherIcon: "system-search-symbolic"//"distributor-logo-nixos"
-    // Variable group lol
-    /*
-    property QtObject bar: QtObject {
-        property int height: 40
-    }
-    */
 
-    // Window Refs 
+    // Window Refs (also Variable group lol)
     property QtObject windows: QtObject {
+        property Bar bar: null // TODO make list of bars for each screen?
         property Launcher launcher: null
-        property Launcher2 launcher2: null
+        property ActivityCenter activityCenter: null
+        property ControlPanel controlPanel: null
     }
 
 

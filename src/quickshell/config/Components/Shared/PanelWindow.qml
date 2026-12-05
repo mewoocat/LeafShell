@@ -13,21 +13,32 @@ PanelWindow { // qmllint disable uncreatable-type
     property int margin: 8
     property int radius: Root.State.rounding
     property Item content: null
-    property int animationTime: 500
-    property var easingType: Easing.OutQuad
+    property string name: undefined
+    property QtObject animation: QtObject {
+      property int speed: 500
+      property var easingType: Easing.OutQuad
+      // -1 for top/left, +1 for bottom/right, 0 for no change
+      // Defaults based on PanelWindow anchors
+      property QtObject openDirection: QtObject {
+        property int x: root.anchors.left ? +1 : -1
+        property int y: root.anchors.top ? +1 : -1
+      }
+      property QtObject closeDirection: QtObject {
+        property int x: root.anchors.left ? -1 : +1
+        property int y: root.anchors.top ? -1 : +1
+      }
+    }
 
     implicitWidth: background.width + (root.margin * 2)
     implicitHeight: background.height + (root.margin * 2)
     exclusiveZone: 0 // Prevents windows with one anchor fron taking up tiling space
-    anchors {
-        left: true
-    }
+    anchors { }
     visible: false
     color: "transparent"
     WlrLayershell.namespace: 'quickshell-panel' // Set layer name
 
     Component.onCompleted: {
-        Root.State.windows.launcher = launcher
+        Root.State.windows[`${root.name}`] = root
     }
 
     BackgroundEffect.blurRegion: Region {
@@ -49,9 +60,9 @@ PanelWindow { // qmllint disable uncreatable-type
         PropertyAnimation {
             target: background
             property: "x"
-            duration: root.animationTime
-            easing.type: root.easingType
-            to: root.margin
+            duration: root.animation.speed
+            easing.type: root.animation.easingType
+            to: root.animation.openDirection.x * root.margin
         }
     }
 
@@ -61,9 +72,9 @@ PanelWindow { // qmllint disable uncreatable-type
         PropertyAnimation {
             target: background
             property: "x"
-            duration: root.animationTime
-            easing.type: root.easingType
-            to: -(background.width + root.margin)
+            duration: root.animation.speed
+            easing.type: root.animation.easingType
+            to: root.animation.closeDirection.x * (background.width + root.margin)
         }
         PropertyAction {
             target: root
@@ -143,14 +154,11 @@ PanelWindow { // qmllint disable uncreatable-type
                 acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
                 onClicked: () => root.closeWindow()
             }
-            // Allow clicks to pass through
-            // Doesn't seem to be a way to do this *and* detect mouse clicks
-            /*
+            // Set the clickable region of this window, anything outside will fallthrough
             mask: Region {
-                item: area
+                item: Root.State.windows.bar
                 intersection: Intersection.Subtract
             }
-            */
         }
     }
 

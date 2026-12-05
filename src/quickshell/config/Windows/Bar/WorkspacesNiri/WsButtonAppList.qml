@@ -222,9 +222,11 @@ Ctrls.Button {
                     }
 
                     // Needs https://github.com/niri-wm/niri/pull/4599
+                    /*
                     ScreencopyView {
                         captureSource: ToplevelManager.toplevels.values[0]
                     }
+                    */
 
                 }
             }

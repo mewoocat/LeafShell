@@ -11,6 +11,7 @@ import qs.Components.Shared as Shared
 
 Shared.PanelWindow {
     id: launcher
+    name: "launcher"
 
     anchors {
         top: true

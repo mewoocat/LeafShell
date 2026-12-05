@@ -10,6 +10,7 @@ import qs.Components.Shared.AbsoluteDragGrid as AbsGrid
 import qs.Components.Controls as Ctrls
 
 Shared.PanelWindow {
+    name: "activityCenter"
     visible: Root.State.activityCenterActive
 
     anchors {

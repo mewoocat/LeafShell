@@ -29,6 +29,9 @@ Scope {
                 }
                 implicitHeight: Root.State.barHeight // Bar height
                 WlrLayershell.namespace: "quickshell-bar" // Set layer name
+                Component.onCompleted: {
+                  Root.State.windows.bar = bar
+                }
 
                 Rectangle {
                     id: background
