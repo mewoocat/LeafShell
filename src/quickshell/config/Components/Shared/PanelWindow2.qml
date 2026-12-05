@@ -118,6 +118,42 @@ PanelWindow { // qmllint disable uncreatable-type
         }
     }
 
+    ////////////////////////////////////////////////////////////////
+    // Create a close on click away area for each screen
+    ////////////////////////////////////////////////////////////////
+    property var clickAway: Variants {
+        model: Quickshell.screens 
+        // qmllint disable uncreatable-type
+        PanelWindow {
+            visible: root.visible
+            required property ShellScreen modelData
+            screen: modelData
+            focusable: false
+            anchors {
+                top: true
+                left: true
+                right: true
+                bottom: true
+            }
+            color: "#00ff0000"
+            MouseArea {
+                id: area
+                hoverEnabled: true
+                anchors.fill: parent
+                acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
+                onClicked: () => root.closeWindow()
+            }
+            // Allow clicks to pass through
+            // Doesn't seem to be a way to do this *and* detect mouse clicks
+            /*
+            mask: Region {
+                item: area
+                intersection: Intersection.Subtract
+            }
+            */
+        }
+    }
+
     /*
     FrameAnimation {
         running: root.visible

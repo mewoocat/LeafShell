@@ -29,7 +29,6 @@ ShellRoot {
     Bar {}
     ControlPanel {}
     Launcher {}
-    Launcher2 {}
     Notifications {}
     ActivityCenter {}
     Lockscreen {}

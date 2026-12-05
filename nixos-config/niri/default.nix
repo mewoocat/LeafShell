@@ -12,6 +12,9 @@
       # lib.mkForce appears to be needed
       ExecStart = lib.mkForce [
         "" # Unset the previous command since ExecStart commands will stack via systemd drop-in
+        # --session is needed since niri sets env vars within it's own systemd service scope.  Other services that
+        # are started separately may depend on one of these variables being set, so this flag will import the variables
+        # into the global systemd environment.
         "${config.programs.niri.package}/bin/niri --session --config ${./config}/config.kdl"
       ];
     };

@@ -16,7 +16,6 @@ PanelWindow { // qmllint disable uncreatable-type
 
     signal closeRequested() // To let the consumer know when the window wants to close
 
-    property bool grabEnabled: true
     property int padding: Root.State.windowPadding
     property int radius: Root.State.rounding
 
@@ -27,7 +26,7 @@ PanelWindow { // qmllint disable uncreatable-type
         model: Quickshell.screens 
         // qmllint disable uncreatable-type
         PanelWindow {
-            visible: window.visible && window.grabEnabled
+            visible: window.visible
             required property ShellScreen modelData
             screen: modelData
             focusable: false
