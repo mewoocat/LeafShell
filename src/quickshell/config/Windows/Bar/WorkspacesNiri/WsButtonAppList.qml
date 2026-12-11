@@ -99,7 +99,11 @@ Ctrls.Button {
                         // WindowModel roles which are the properties of the modelData https://github.com/imiric/qml-niri#windowmodel-roles
                         required property var modelData
 
-                        icon.source: modelData.iconPath ?? Quickshell.iconPath(modelData.appId)
+                        icon.source: {
+                          const s = modelData.iconPath || Quickshell.iconPath(modelData.appId, "dialog-question")
+                          console.debug(`ICON SOURCE | ${s}`)
+                          return s
+                        }
 
                         implicitHeight: root.background.height - root.topInset - root.bottomInset
                         inset: 0
