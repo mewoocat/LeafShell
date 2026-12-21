@@ -2,39 +2,15 @@
   config,
   pkgs,
   inputs,
-  #sources,
   ...
 }: let
-  /*
-  ags-lockscreen = pkgs.writeShellApplication {
-    name = "ags-lock";
-    runtimeInputs = with pkgs; [
-      # Need ags
-      (inputs.ags.packages.${config.hostSystem}.default.override {
-        extraPackages = with pkgs;[
-          gtk-session-lock
-        ];
-      })
-      coreutils # idk if this is needed anymore
-      sassc
-    ];
-    text = ''
-      # This conditional check is not needed since attempting to run another ags process with same bus name fails
-      # Only start lockscreen if it is not already running
-      #if ! busctl --user list | grep com.github.Aylur.ags.lockscreen
-      #then
-        ags -b lockscreen -c ~/.config/ags/Lockscreen.js
-      #fi
-    '';
-  };
-  */
   qs-lockscreen = pkgs.writeShellApplication {
     name = "qs-lock";
     runtimeInputs = [
       inputs.quickshell.packages.${config.hostSystem}.default
     ];
     text = ''       
-      quickshell ipc call control lockScreen
+      quickshell -p $LEAF_QS_DIR ipc call control lockScreen
     '';
   };
 in {

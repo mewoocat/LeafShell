@@ -86,5 +86,6 @@ in {
     ddcutil
     ddcui
     cage # wayland compositor for greeter
+    dconf-editor
   ];
 }
