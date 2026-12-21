@@ -10,7 +10,7 @@
       inputs.quickshell.packages.${config.hostSystem}.default
     ];
     text = ''       
-      quickshell -p $LEAF_QS_DIR ipc call control lockScreen
+      quickshell -p "$LEAF_QS_DIR" ipc call control lockScreen
     '';
   };
 in {
