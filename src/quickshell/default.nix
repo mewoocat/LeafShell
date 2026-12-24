@@ -5,14 +5,12 @@
   ...
 }: let
   leaf-shell = pkgs.writeShellScriptBin "leaf-shell" ''
-    pkill quickshell
     quickshell \
         --log-rules "*.debug=false;*.warning=false" \
         --path "${./config}" \
   '';
 
   leaf-shell-debug = pkgs.writeShellScriptBin "leaf-shell-debug" ''
-    pkill quickshell
     quickshell \
         --path "${./config}"
   '';
@@ -25,7 +23,7 @@ in {
 
   environment = {
     sessionVariables = {
-      LEAF_QS_DIR = "${./config}";
+      LEAF_QS_DIR = "${./config}"; # Useful for qs ipc keybinds
     };
     systemPackages = with pkgs; [
       # Installing globally to appease qmlls
