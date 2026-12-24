@@ -295,7 +295,8 @@ binds {
     Mod+Shift+P { power-off-monitors; }
 
     Mod+F1 hotkey-overlay-title="Lock screen" { spawn-sh "quickshell -p $LEAF_QS_DIR ipc call control lockScreen"; }
-    Mod+F2 hotkey-overlay-title="Restart shell" { spawn-sh "pkill quickshell; quickshell"; }
+    Mod+F2 hotkey-overlay-title="Restart shell" { spawn-sh "pkill quickshell; quickshell -p $LEAF_QS_DIR"; }
     Mod+F3 hotkey-overlay-title="Random wallpaper" { spawn-sh "~/NixOS/scripts/randwall.sh"; }
+    Mod+F4 hotkey-overlay-title="Random wallpaper (light)" { spawn-sh "~/NixOS/scripts/randwall.sh --mode light"; }
     Mod+X hotkey-overlay-title="Open launcher" { spawn-sh "quickshell -p $LEAF_QS_DIR ipc call control toggleLauncher"; }
 }
