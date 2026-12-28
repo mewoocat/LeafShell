@@ -13,7 +13,7 @@ in {
     ./matugen
   ];
 
-  users.users.${config.username}.packages = with pkgs; [
+  users.users.${config.leaf-shell.user}.packages = with pkgs; [
     # Icon themes
     (pkgs.kora-icon-theme.overrideAttrs {
       /*
@@ -45,7 +45,7 @@ in {
     matugen
   ];
 
-  hjem.users.${config.username} = {
+  hjem.users.${config.leaf-shell.user} = {
     clobberFiles = true;
     files = {
       ".config/wallust" = {

@@ -52,7 +52,7 @@ in {
     };
   };
 
-  users.users.${config.username}.packages = with pkgs; [
+  users.users.${config.leaf-shell.user}.packages = with pkgs; [
     xdg-utils # needed for discord/vesktop to open web links in default browser
     usbutils
     coreutils

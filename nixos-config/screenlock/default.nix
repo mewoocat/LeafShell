@@ -28,7 +28,7 @@ in {
     };
   };
 
-  users.users.${config.username}.packages = [
+  users.users.${config.leaf-shell.user}.packages = [
     qs-lockscreen
   ];
 
@@ -71,7 +71,7 @@ in {
   };
 
   # hypridle config
-  hjem.users.eXia = {
+  hjem.users.${config.leaf-shell.user} = {
     enable = true;
     files = {
       ".config/hypr/hypridle.conf" = {

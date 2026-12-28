@@ -7,7 +7,7 @@
   # GTK theme
   # TODO: pin the version of adw-gtk3
   adw-gtk3-override = let
-    colorsImportText = "@import \"/home/${config.username}/.config/gtk-3.0/colors.css\";";
+    colorsImportText = "@import \"/home/${config.leaf-shell.user}/.config/gtk-3.0/colors.css\";";
     lineToInsertAfter = "125";
   in
     pkgs.adw-gtk3.overrideAttrs {
@@ -32,13 +32,13 @@ in {
   # gsettings set org.gnome.desktop.interface cursor-theme <name>
   # gsettings set org.gnome.desktop.interface cursor-size 24
 
-  users.users.${config.username}.packages = with pkgs; [
+  users.users.${config.leaf-shell.user}.packages = with pkgs; [
     # GTK Themes
     adw-gtk3-override
     nwg-look
   ];
 
-  hjem.users.${config.username} = {
+  hjem.users.${config.leaf-shell.user} = {
     clobberFiles = true;
     files = {
       ".config/gtk-3.0/settings.ini" = {

@@ -15,7 +15,7 @@
         --path "${./config}"
   '';
 in {
-  users.users.${config.username}.packages = [
+  users.users.${config.leaf-shell.user}.packages = [
     # Startup scripts in user packages so the user level niri.service unit can resolve it
     leaf-shell
     leaf-shell-debug
@@ -68,7 +68,7 @@ in {
     ];
   };
 
-  hjem.users.eXia = {
+  hjem.users.${config.leaf-shell.user} = {
     enable = true;
     files = {
       /*

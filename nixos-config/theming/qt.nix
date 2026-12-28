@@ -60,7 +60,7 @@
   };
   */
 
-  hjem.users.${config.username} = {
+  hjem.users.${config.leaf-shell.user} = {
     clobberFiles = true;
     files = {
 

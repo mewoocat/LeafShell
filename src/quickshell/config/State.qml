@@ -21,7 +21,7 @@ Singleton {
         console.log(`starting leaf shell...`);
     }
 
-    property string leafConfigDir: "/home/eXia/.config/leaf-de"
+    property string leafConfigDir: `${Quickshell.env("HOME")}/.config/leaf-de`
     property string settingsJsonPath: `${leafConfigDir}/settings.json`
     property string colorsJsonPath: `${leafConfigDir}/quickshell-colors.json`
     property FileView configFileView: configFile

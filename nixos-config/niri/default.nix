@@ -42,17 +42,4 @@
       xwayland-satellite # For xwayland support in niri
     ];
   };
-
-  /*
-  hjem.users.eXia = {
-    enable = true;
-    files = {
-      ".config/niri" = {
-        #source = ./config;
-        source = "/home/eXia/NixOS/modules/system/desktop-environments/leaf/niri/config/"; # For development
-        clobber = true;
-      };
-    };
-  };
-  */
 }
