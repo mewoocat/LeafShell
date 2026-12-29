@@ -79,6 +79,10 @@ input_path = "~/.config/matugen/templates/niri-colors.kdl"
 output_path = '~/.config/niri/colors.kdl'
 post_hook = 'niri msg action load-config-file'
 
+[templates.luciole]
+input_path = "~/.config/matugen/templates/luciole-colors.kdl"
+output_path = '~/.config/luciole/colors.toml'
+
 # Defaults to a value of 0 if unspecified, determines the order that each template is processed.
 # You can use index = n to force a particular template hook to run after everything else, and index = -n for before everything else
 index = 1
