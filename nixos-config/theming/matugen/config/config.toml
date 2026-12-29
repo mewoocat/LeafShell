@@ -80,7 +80,7 @@ output_path = '~/.config/niri/colors.kdl'
 post_hook = 'niri msg action load-config-file'
 
 [templates.luciole]
-input_path = "~/.config/matugen/templates/luciole-colors.kdl"
+input_path = "~/.config/matugen/templates/luciole-colors.toml"
 output_path = '~/.config/luciole/colors.toml'
 
 # Defaults to a value of 0 if unspecified, determines the order that each template is processed.
