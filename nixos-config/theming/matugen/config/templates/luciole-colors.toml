@@ -17,8 +17,8 @@ on_tertiary_container = "{{colors.on_tertiary_container.default.hex}}"
 
 error = "{{colors.error.default.hex}}"
 on_error = "{{colors.on_error.default.hex}}"
-error_container = "{{error_container}}"
-on_error_container = "{{on_error_container}}"
+error_container = "{{colors.error_container.default.hex}}"
+on_error_container = "{{colors.on_error_container.default.hex}}"
 
 surface = "{{colors.surface.default.hex}}"
 surface_container_low = "{{colors.surface_container_low.default.hex}}"
