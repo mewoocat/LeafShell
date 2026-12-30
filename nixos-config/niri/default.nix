@@ -10,6 +10,10 @@
   systemd.user.services.niri = {
     serviceConfig = {
       # lib.mkForce appears to be needed
+      ExecStartPre = ''
+        # Ensure needed files exist
+        touch ~/.config/leaf-de/niri-config.kdl
+      '';
       ExecStart = lib.mkForce [
         "" # Unset the previous command since ExecStart commands will stack via systemd drop-in
         # --session is needed since niri sets env vars within it's own systemd service scope.  Other services that
