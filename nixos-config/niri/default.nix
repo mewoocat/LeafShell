@@ -11,7 +11,7 @@
     serviceConfig = {
       ExecStartPre = [
         # Ensure needed files exist (%h expands to the user's home dir)
-        "touch %h/leaf-de/niri-config.kdl"
+        "${pkgs.coreutils}/bin/touch %h/leaf-de/niri-config.kdl"
       ];
       # lib.mkForce appears to be needed
       ExecStart = lib.mkForce [
