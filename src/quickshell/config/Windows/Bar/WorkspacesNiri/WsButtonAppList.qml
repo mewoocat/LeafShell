@@ -23,8 +23,10 @@ Ctrls.Button {
         property string iconPath
     }
 
-    padding: inset + 4
+    padding: inset * 2
     inset: 4
+    leftInset: inset / 2
+    rightInset: inset / 2
     //topInset: root.ws.isActive ? 6 : 8
     //bottomInset: root.ws.isActive ? 6 : 8
     Behavior on topInset {
@@ -98,7 +100,8 @@ Ctrls.Button {
 
                         // WindowModel roles which are the properties of the modelData https://github.com/imiric/qml-niri#windowmodel-roles
                         required property var modelData
-
+                        icon.height: 19
+                        icon.width: 19
                         icon.source: {
                           const s = modelData.iconPath || Quickshell.iconPath(modelData.appId, "dialog-question")
                           console.debug(`ICON SOURCE | ${s}`)
@@ -107,7 +110,7 @@ Ctrls.Button {
 
                         implicitHeight: root.background.height - root.topInset - root.bottomInset
                         inset: 0
-                        padding: 2
+                        padding: 1
 
                         isMultiColorIcon: true
 
@@ -129,20 +132,28 @@ Ctrls.Button {
 
         // Watch button and popup hover changes to ensure popup stays visible when
         // button or popup is hovered.
-        onHoveredChanged: handleTimer()
+        onHoveredChanged: handleHoverChange()
         Connections {
             target: root
             function onHoveredChanged() {
-                popupPreview.handleTimer();
+                popupPreview.handleHoverChange();
             }
         }
-        function handleTimer() {
+        function handleHoverChange() {
+            // Hover, ready to open
             if (root.hovered || popupPreview.hovered) {
-                popupPreview.visible = true;
+                openTimer.start();
                 closeTimer.stop();
-            } else {
+            } else { // No hover, ready to close
+                openTimer.stop()
                 closeTimer.start();
             }
+        }
+        Timer {
+            id: openTimer
+            interval: 500
+            onTriggered: () => popupPreview.visible = true
+            running: false
         }
         Timer {
             id: closeTimer

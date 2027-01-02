@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import qs.Components.Controls as Ctrls
+import qs.Components.Shared as Shared
 import Quickshell
 import QtQuick
 
@@ -10,15 +11,22 @@ Ctrls.MenuItem {
     // I've tried using a Loader to unload this component when entry is null but it doesn't appear to 
     // help with the null warning
     required property QsMenuEntry menuEntry 
+    required property SystemTrayButton systemTrayButton
     text: menuEntry?.text ?? "..."
     checkable: menuEntry?.buttonType === QsMenuButtonType.CheckBox
     checked: menuEntry?.checkState === Qt.Checked
     hasChildren: menuEntry?.hasChildren ?? false
     onClicked: {
+        console.log(root.menuEntry?.hasChildren)
         // NOTE: The loaded item here is actually a BoundComponent instance.  So the second item property
         // is the item of the BoundComponent
-        if (root.menuEntry?.hasChildren) { childLoader.item.item.visible = true }
-        root.menuEntry?.triggered()
+        if (root.menuEntry?.hasChildren) {
+          childLoader.item.item.visible = true
+        }
+        else {
+          root.systemTrayButton.closeAll()
+          root.menuEntry?.triggered()
+        }
     }
     // Loads a nested popup window if the entry supplies children
     Loader {
@@ -26,9 +34,10 @@ Ctrls.MenuItem {
         active: root.menuEntry?.hasChildren ?? false
         // Using BoundComponent to avoid a cyclic dependency error
         property Component childMenu: BoundComponent {
-            source: "TrayPopupMenu.qml"
+            source: "TrayPopupWindow.qml"
             property QsMenuHandle menuHandle: root.menuEntry
             property Item parentButton: root
+            property SystemTrayButton systemTrayButton: root.systemTrayButton
         }
         sourceComponent: childMenu
     }

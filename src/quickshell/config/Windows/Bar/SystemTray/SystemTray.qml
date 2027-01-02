@@ -29,12 +29,12 @@ RowLayout {
         // Warning! This is a hack to determine the size of a tray button in order to set the cell size
         property Item dummyTrayButton: SystemTrayButton {
             id: dummy
-            trayItem: Services.SystemTray.items.values[0] ?? null
+            systemTrayItem: Services.SystemTray.items.values[0] ?? null
         }
         delegate: SystemTrayButton {
             id: delegate
             required property SystemTrayItem modelData
-            trayItem: modelData
+            systemTrayItem: modelData
         }
     }
 

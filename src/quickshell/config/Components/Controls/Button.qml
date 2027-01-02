@@ -37,7 +37,7 @@ T.Button {
 
     background: Rectangle {
         id: bg
-        implicitWidth: 36//control.contentItem.implicitWidth + control.padding
+        implicitWidth: 24//control.contentItem.implicitWidth + control.padding
         implicitHeight: 24//control.contentItem.implicitHeight + control.padding
         color: control.backgroundColor
         radius: control.radius

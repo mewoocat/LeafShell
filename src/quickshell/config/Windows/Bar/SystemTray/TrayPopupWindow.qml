@@ -8,8 +8,9 @@ import qs.Components.Controls as Ctrls
 
 Shared.PopupWindow {
     id: root
-    required property Item parentButton // The button that this popup will be relative to
+    required property Item parentButton // The button (tray or menu) that this popup will be relative to
     required property QsMenuHandle menuHandle // The menu object that describes the content
+    required property SystemTrayButton systemTrayButton // The system tray button this popup belongs to
 
     anchor {
         // Only window or item should be set at a time, otherwise a crash can occur
@@ -35,7 +36,7 @@ Shared.PopupWindow {
                 id: loader
                 required property QsMenuEntry modelData
                 Layout.fillWidth: true // It appears that this propagates to the loaded component
-                active: true
+                active: root.visible
 
                 // These are the possible components that would need to be loaded here
                 // They are only Components which define a type to be created, not actual
@@ -47,6 +48,7 @@ Shared.PopupWindow {
                 }
                 property Component menuItem: MenuItem {
                     menuEntry: loader.modelData
+                    systemTrayButton: root.systemTrayButton
                 }
                 // The selected component is instantiated here
                 sourceComponent: modelData?.isSeparator ? menuSeperator : menuItem
